@@ -1,5 +1,6 @@
 ---
 name: simpleapp (Learning-Log)
+tagline: Training log for learning production ops
 status: paused
 summary: Learning project — a trivial personal training log (FastAPI + Postgres) used to practice the production layers around it: data, security, observability, packaging and deploy.
 next: Add a CI pipeline (GitHub Actions: lint/test + docker build) to finish Phase 6
@@ -23,7 +24,6 @@ Paused 2026-12-02 with Phase 6 nearly done: only the CI pipeline is left. Phase 
 ## Next steps
 - [ ] CI pipeline (no `.github/workflows/` yet) — closes Phase 6
 - [ ] Phase 6 commit + phase-completion note in `CLAUDE.md`
-- [ ] Decide what to do with stray untracked `app.log` and empty `curl` file (delete or gitignore)
 - [ ] Phase 7: 12-factor review, rate limiting on `/login`, graceful shutdown, reverse proxy + TLS, load test
 
 ## Open questions

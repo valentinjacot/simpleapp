@@ -3,7 +3,7 @@ name: simpleapp (Learning-Log)
 tagline: Training log for learning production ops
 status: paused
 summary: Learning project — a trivial personal training log (FastAPI + Postgres) used to practice the production layers around it: data, security, observability, packaging and deploy.
-next: Add a CI pipeline (GitHub Actions: lint/test + docker build) to finish Phase 6
+next: Write first pytest tests (against a throwaway Postgres), the prerequisite for a CI test step
 blocked_by:
 updated: 2026-12-03
 ---
@@ -22,11 +22,13 @@ A provisioned Grafana "simpleapp Overview" dashboard exists; 7 of 8 panels verif
 Paused 2026-12-02 with Phase 6 nearly done: only the CI pipeline is left. Phase 7 (hardening) not started. Detailed phase notes live in `CLAUDE.md`.
 
 ## Next steps
+- [ ] Automated tests: none exist yet (`tests/` only holds the manual `smoke_tests.md`); add pytest (new dependency) so CI has something to run
 - [ ] CI pipeline (no `.github/workflows/` yet) — closes Phase 6
 - [ ] Phase 6 commit + phase-completion note in `CLAUDE.md`
 - [ ] Phase 7: 12-factor review, rate limiting on `/login`, graceful shutdown, reverse proxy + TLS; load test to be written by a separate agent working black-box against the running stack
 
 ## Open questions
+- CI runner: GitHub-hosted Actions (recommended, the realistic setup), `act` for local runs, or a self-hosted runner? Not decided
 - Does the Grafana Tempo traces panel actually render in the browser UI? (couldn't verify by automation)
 - k8s has no equivalent of compose's `service_completed_successfully` for the migrate Job — Helm hook, Argo sync wave, or CI step ordering? (guess: CI ordering, once CI exists)
 - Should CI also build/push an image to a registry? (`k8s/` currently relies on `kind load docker-image` + `imagePullPolicy: Never`)

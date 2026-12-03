@@ -5,7 +5,7 @@ status: paused
 summary: Learning project — a trivial personal training log (FastAPI + Postgres) used to practice the production layers around it: data, security, observability, packaging and deploy.
 next: Add a CI pipeline (GitHub Actions: lint/test + docker build) to finish Phase 6
 blocked_by:
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 <!--
 Maintained by Claude Code, read by cc-projects.
@@ -24,7 +24,7 @@ Paused 2026-12-02 with Phase 6 nearly done: only the CI pipeline is left. Phase 
 ## Next steps
 - [ ] CI pipeline (no `.github/workflows/` yet) — closes Phase 6
 - [ ] Phase 6 commit + phase-completion note in `CLAUDE.md`
-- [ ] Phase 7: 12-factor review, rate limiting on `/login`, graceful shutdown, reverse proxy + TLS, load test
+- [ ] Phase 7: 12-factor review, rate limiting on `/login`, graceful shutdown, reverse proxy + TLS; load test to be written by a separate agent working black-box against the running stack
 
 ## Open questions
 - Does the Grafana Tempo traces panel actually render in the browser UI? (couldn't verify by automation)
@@ -32,6 +32,7 @@ Paused 2026-12-02 with Phase 6 nearly done: only the CI pipeline is left. Phase 
 - Should CI also build/push an image to a registry? (`k8s/` currently relies on `kind load docker-image` + `imagePullPolicy: Never`)
 
 ## Decisions
+- 2026-12-03: Load test will be built by a separate agent with no code access, treating the running stack as a black box; no load-test code or extra users added here, because part of the exercise is seeing what an agent discovers on its own (credentials, cookie session, login cost); no handoff brief given
 - 2026-12-02: Paused the project before starting CI, because the user chose to pause (no reason given)
 - 2026-09-07: Fan telemetry out to Grafana stack alongside Elastic purely in Collector config, because backend choice should be a Collector concern, not app code
 - 2026-09-07: Use a dedicated Elastic APM Server instead of the exporter's `mapping: mode: otel`, because that mode broke metrics with ES 8.15.3
